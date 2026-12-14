@@ -171,6 +171,9 @@ jobs:
       - name: Building mpv
         run: |
           ninja -C build_$BIT update
+          # Upstream leaves curl out of "update", so the cached curl tree keeps the commit its
+          # patch step made last time and the next "git am" fails on it; reset it to origin.
+          ninja -C build_$BIT curl-force-update
           ninja -C build_$BIT mpv
 
       - name: Packaging mpv
